@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zoran Povh | Osebna predstavitvena stran</title>
+    <style>
+      :root {font-family: Inter, Segoe UI, Roboto, sans-serif;line-height: 1.5;color: #dbe6ff;background: #081226;}
+      * {box-sizing: border-box;}
+      body {margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%, #193064 0%, #081226 45%, #050914 100%);} 
+      .page {max-width:1000px;margin:0 auto;padding:2rem 1.2rem 3rem;} 
+      .hero {padding:4rem 2rem;border-radius:24px;background:linear-gradient(135deg, rgba(61,106,255,.25), rgba(22,182,195,.15));border:1px solid rgba(148,178,255,.3);box-shadow:0 24px 70px rgba(0,0,0,.35);} 
+      .badge {display:inline-block;margin:0;padding:.4rem .8rem;border-radius:999px;background:rgba(130,172,255,.2);color:#b9d0ff;font-size:.9rem;}
+      h1 {margin:1rem 0 0;font-size:clamp(2.1rem,7vw,4rem);} .subtitle {max-width:630px;font-size:1.1rem;color:#c9d9ff;} 
+      .cta-group {display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem;} .btn {display:inline-block;text-decoration:none;font-weight:600;padding:.78rem 1.2rem;border-radius:12px;} 
+      .btn-primary {background:linear-gradient(120deg,#5079ff,#2ac5d1);color:#fff;} .btn-secondary {background:rgba(148,178,255,.16);border:1px solid rgba(148,178,255,.35);color:#d6e3ff;} 
+      .section {margin-top:1.4rem;} .card {background:rgba(14,24,45,.8);border:1px solid rgba(148,178,255,.18);border-radius:18px;padding:1.6rem;backdrop-filter:blur(4px);} h2{margin-top:0;} 
+      .stats-grid,.skills-grid{display:grid;gap:1rem;margin-top:1rem;} .stats-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));}
+      .stat-item{background:rgba(99,140,255,.12);border:1px solid rgba(148,178,255,.22);border-radius:12px;padding:.9rem;text-align:center;} .stat-item strong{display:block;font-size:1.2rem;color:#e8f0ff;} 
+      .skills-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));} .skill-card{background:rgba(99,140,255,.09);border:1px solid rgba(148,178,255,.22);border-radius:14px;padding:1rem;} .skill-card ul{margin:0;padding-left:1.1rem;} 
+      .pill{display:inline-block;margin-top:.4rem;padding:.35rem .7rem;border-radius:999px;background:rgba(42,197,209,.22);color:#9cf4fb;} a{color:#9ec2ff;} .contact{margin-bottom:1rem;}
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+      const experienceStats = [
+        { label: 'Let izkušenj', value: '10+' },
+        { label: 'Zaključenih projektov', value: '120+' },
+        { label: 'Certifikat', value: 'PMP' },
+      ];
+
+      const skills = {
+        'Vodenje projektov': ['Agile & Scrum', 'PMO procesi', 'Vodenje ekip', 'Upravljanje tveganj'],
+        Orodja: ['Jira', 'Microsoft Project', 'Confluence', 'Power BI'],
+        'Mehke veščine': ['Komunikacija', 'Pogajanja', 'Mentoriranje', 'Reševanje konfliktov'],
+      };
+
+      function App() {
+        return (
+          <div className="page">
+            <header className="hero">
+              <div className="hero-content">
+                <p className="badge">Vodja projektov • Mikrografija d.o.o.</p>
+                <h1>Zoran Povh</h1>
+                <p className="subtitle">Vodim kompleksne projekte, povezujem ekipe in zagotavljam, da ideje postanejo merljivi rezultati.</p>
+                <div className="cta-group">
+                  <a className="btn btn-primary" href="#contact">Kontaktiraj me</a>
+                  <a className="btn btn-secondary" href="#experience">Poglej izkušnje</a>
+                </div>
+              </div>
+            </header>
+            <main>
+              <section id="about" className="card section">
+                <h2>O meni</h2>
+                <p>Sem ta in ta ... Kot vodja projektov v podjetju Mikrografija d.o.o. združujem strateško razmišljanje, operativno učinkovitost in sodobna orodja, da projekti potekajo pravočasno in z visoko dodano vrednostjo.</p>
+                <div className="stats-grid">
+                  {experienceStats.map((item) => (
+                    <div key={item.label} className="stat-item"><strong>{item.value}</strong><span>{item.label}</span></div>
+                  ))}
+                </div>
+              </section>
+              <section id="experience" className="card section">
+                <h2>Izkušnje / delo</h2>
+                <div className="timeline-item">
+                  <h3>Mikrografija d.o.o. — Vodja projektov</h3>
+                  <p>V podjetju vodim večdisciplinarne projekte digitalizacije in optimizacije procesov. Skrbim za planiranje, koordinacijo deležnikov, upravljanje tveganj in doseganje poslovnih ciljev.</p>
+                  <p className="pill">PMP certificiran strokovnjak</p>
+                </div>
+              </section>
+              <section id="skills" className="card section">
+                <h2>Veščine</h2>
+                <div className="skills-grid">
+                  {Object.entries(skills).map(([category, items]) => (
+                    <div key={category} className="skill-card"><h3>{category}</h3><ul>{items.map((skill) => <li key={skill}>{skill}</li>)}</ul></div>
+                  ))}
+                </div>
+              </section>
+            </main>
+            <footer id="contact" className="card section contact">
+              <h2>Kontakt</h2>
+              <p>Email: <a href="mailto:zoran.povh@gmail.com">zoran.povh@gmail.com</a></p>
+              <p>LinkedIn: <a href="https://www.linkedin.com/in/zoran-povh/" target="_blank" rel="noreferrer">https://www.linkedin.com/in/zoran-povh/</a></p>
+            </footer>
+          </div>
+        );
+      }
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+  </body>
+</html>
